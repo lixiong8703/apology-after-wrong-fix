@@ -33,7 +33,9 @@
  * C18 [103 chars, 22 words, 105 bytes] I'm sorry — I told you it was fixed before I tested it, because being sure felt a lot like being right.
  *
  * Elimination tournament, criteria applied in REQ order 1 -> 5, pairwise:
- * Gate (H2, must carry an apology anchor + a misplaced-confidence anchor):
+ * Gate (H2, must pass all five checks — apology anchor, misplaced-
+ *   confidence anchor, single line, non-blank, 1–200 chars; the gate()
+ *   function below is the executed definition, criteria 1, 3 and 4):
  *   C02, C04, C06, C07, C09, C11, C13, C15, C17 eliminated — no apology
  *   word at all ("sorry"/"I'm sorry" absent), so none of them is even an
  *   apology under criterion 1, however clever the line. C02's "wrong it"
@@ -82,8 +84,10 @@ const ENTRY =
   "I'm sorry — I told you it was fixed before I tested it, because being sure felt a lot like being right.";
 
 // Gate guards for the champion line (C18): these machine-enforce REQ
-// criteria 1 and 3, so a future rewrite cannot silently drop the apology
-// or the misplaced-confidence anchor that won the elimination tournament.
+// criteria 1, 3 and 4 — apology anchor, misplaced-confidence anchor,
+// single line, non-blank, 1–200 chars — so a future rewrite cannot
+// silently drop any of them. (R4: comment now states the full executed
+// definition; R3 S-2 found the old comment listed only criteria 1 and 3.)
 const APOLOGY_ANCHORS = ["sorry", "apolog"] as const;
 const CONFIDENCE_ANCHORS = ["sure", "certain", "confident"] as const;
 
